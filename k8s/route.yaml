@@ -1,0 +1,13 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: cms-route
+spec:
+  host: cms.premiumclinic-ufa.ru
+  to:
+    kind: Service
+    name: cms-service
+  port:
+    targetPort: 8080
+  tls:
+    termination: edge

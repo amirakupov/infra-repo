@@ -1,0 +1,19 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: cms-pipelinerun
+spec:
+  pipelineRef:
+    name: cms-pipeline
+  podTemplate:
+    securityContext:
+      fsGroup: 65532
+  workspaces:
+    - name: shared-data
+      persistentVolumeClaim:
+        claimName: pipeline-workspace-pvc
+  params:
+    - name: repo-url
+      value: https://github.com/amirakupov/cms
+    - name: image-reference
+      value: docker.io/amirkukei/cms-spring:1.0

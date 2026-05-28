@@ -1,0 +1,25 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: ci-task
+spec:
+  params:
+    - name: pathToDockerFile
+      type: string
+      description: the path to dockerfile
+      default: /workspace/workspace/Dockerfile
+    - name: builtImageUrl
+      type: string
+      description: location to push the built image to
+  steps:
+    - name: apply-manifest
+      image: image-registry.openshift-image-registry.svc:5000/openshift/cli:latest
+      script: |
+        oc apply -f k8s/secret.yaml
+        oc apply -f k8s/configmap.yaml
+        oc apply -f k8s/postgres-pvs.yaml
+        oc apply -f k8s/postgres-deployment.yaml
+        oc apply -f k8s/postgres-service.yaml
+        oc apply -f k8s/app-deployment.yaml
+        oc apply -f k8s/app-service.yaml
+        oc apply -f k8s/route.yaml

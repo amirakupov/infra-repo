@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pg-deployment
+  labels:
+    app: pg-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pg-service
+  template:
+    metadata:
+      name: pg-service
+      labels:
+        app: pg-service
+    spec:
+      containers:
+        - name: postgres
+          image: docker.io/postgres:16
+          volumeMounts:
+            - name: cms-pvc
+              mountPath: /var/lib/postgresql/data
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: cms-secret
+                  key: POSTGRESQL_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: cms-secret
+                  key: POSTGRESQL_PASSWORD
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: cms-secret
+                  key: POSTGRESQL_DATABASE
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          resources:
+            requests:
+              memory: 256Mi
+              cpu: 250m
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      volumes:
+        - name: cms-pvc
+          persistentVolumeClaim:
+            claimName: cms-pvc

@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cms-deployment
+  labels:
+    app: cms-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cms-service
+  template:
+    metadata:
+      name: cms-service
+      labels:
+        app: cms-service
+    spec:
+      containers:
+        - name: cms
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          image: amirkukei/cms-spring:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: cms-configmap
+            - secretRef:
+                name: cms-secret
+          volumeMounts:
+            - mountPath: /data/uploads
+              name: uploads-pvc
+          startupProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            failureThreshold: 30
+            periodSeconds: 10
+          livenessProbe:
+            periodSeconds: 15
+            httpGet:
+              path: /actuator/health
+              port: 8080
+          readinessProbe:
+            periodSeconds: 10
+            httpGet:
+              path: /actuator/health
+              port: 8080
+          resources:
+            requests:
+              memory: 384Mi
+              cpu: 250m
+            limits:
+              cpu: 500m
+              memory: 512Mi
+      restartPolicy: Always
+      volumes:
+        - name: uploads-pvc
+          persistentVolumeClaim:
+            claimName: cms-uploads-pvc

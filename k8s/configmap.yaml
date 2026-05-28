@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cms-configmap
+data:
+  SPRING_DATASOURCE_URL: jdbc:postgresql://pg-service:5432/cms
+  SPRING_JPA_HIBERNATE_DDL: update
+  SPRING_JPA_SHOW_SQL: "false"
+  SECURITY_USER_ROLE: admin
+  APP_UPLOAD_DIR: /data/uploads
+  CONTENT_GENERATION_CRON: 0 0 8 * * *
