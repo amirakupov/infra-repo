@@ -1,0 +1,53 @@
+replicaCount: 1
+image:
+  repository: amirkukei/cms-spring
+  tag: "1.0"
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 8080
+route:
+  enabled: true
+  host: cms.premiumclinic-ufa.ru
+  tls:
+    termination: edge
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 384Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 4
+  targetCPUUtilization: 70
+
+config:
+  SPRING_DATASOURCE_URL: jdbc:postgresql://pg-service:5432/cms
+  SPRING_JPA_HIBERNATE_DDL: update
+  SPRING_JPA_SHOW_SQL: "false"
+  SECURITY_USER_ROLE: admin
+  APP_UPLOAD_DIR: /data/uploads
+  CONTENT_GENERATION_CRON: "0 0 8 * * *"
+
+networkPolicy:
+  enabled: true
+probes:
+  startup:
+    path: /actuator/health
+    failureThreshold: 30
+    periodSeconds: 10
+  liveness:
+    path: /actuator/health
+    periodSeconds: 10
+  readiness:
+    path: /actuator/health
+    periodSeconds: 10
+persistence:
+  enabled: true
+  size: 1Gi
+  mountPath: /data/uploads
