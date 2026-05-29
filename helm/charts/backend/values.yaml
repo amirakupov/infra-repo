@@ -34,6 +34,15 @@ config:
   APP_UPLOAD_DIR: /data/uploads
   CONTENT_GENERATION_CRON: "0 0 8 * * *"
 
+secret:
+  postgresUser: changeme
+  postgresPassword: changeme
+  postgresDatabase: cms
+  securityUserName: changeme
+  securityUserPassword: changeme
+  jwtSecret: changeme
+  yandexGptApiKey: changeme
+
 networkPolicy:
   enabled: true
 probes:
