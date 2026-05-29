@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: cms
+  namespace: openshift-gitops
+spec:
+  description: CMS application project
+  sourceRepos:
+    - "https://github.com/amirakupov/infra-repo.git"
+  destinations:
+    - namespace: "amirkukei-dev"
+      server: "https://kubernetes.default.svc"
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: "*"
+    - group: "apps"
+      kind: "*"
+    - group: "route.openshift.io"
+      kind: Route
+    - group: "autoscaling"
+      kind: HorizontalPodAutoscaler
+    - group: "networking.k8s.io"
+      kind: NetworkPolicy

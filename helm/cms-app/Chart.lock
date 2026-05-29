@@ -1,0 +1,12 @@
+dependencies:
+- name: backend
+  repository: file://../charts/backend
+  version: 0.1.0
+- name: frontend
+  repository: file://../charts/frontend
+  version: 0.1.0
+- name: postgres
+  repository: file://../charts/postgres
+  version: 0.1.0
+digest: sha256:4efa631ac0104a1a197c52f9a5f5f84915e9b09a8147cbe890dc7d4774c3831c
+generated: "2026-05-29T10:37:22.094118+02:00"

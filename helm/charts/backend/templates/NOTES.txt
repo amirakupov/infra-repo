@@ -1,0 +1,8 @@
+CMS Backend has been deployed.
+
+{{- if .Values.route.enabled }}
+Application URL: https://{{ .Values.route.host }}
+{{- end }}
+
+Health check: /actuator/health
+Prometheus metrics: /actuator/prometheus

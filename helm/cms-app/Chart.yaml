@@ -1,0 +1,17 @@
+apiVersion: v2
+name: cms-app
+description: CMS Application - umbrella chart (backend + frontend + postgres)
+type: application
+version: 0.1.0
+appVersion: "1.0"
+
+dependencies:
+  - name: backend
+    version: 0.1.0
+    repository: file://../charts/backend
+  - name: frontend
+    version: 0.1.0
+    repository: file://../charts/frontend
+  - name: postgres
+    version: 0.1.0
+    repository: file://../charts/postgres

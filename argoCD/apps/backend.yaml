@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cms-backend
+  namespace: openshift-gitops
+spec:
+  project: cms
+  source:
+    repoURL: https://github.com/amirakupov/infra-repo.git
+    targetRevision: main
+    path: helm/charts/backend
+    helm:
+      valueFiles:
+        - values.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: amirkukei-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false

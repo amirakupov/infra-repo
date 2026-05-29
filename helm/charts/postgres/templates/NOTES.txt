@@ -1,0 +1,6 @@
+PostgreSQL has been deployed.
+
+Connection: {{ include "postgres.fullname" . }}:{{ .Values.service.port }}
+Database: {{ .Values.secret.postgresDb }}
+
+This is a StatefulSet with a headless service for stable network identity.

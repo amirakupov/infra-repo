@@ -1,0 +1,7 @@
+CMS Frontend has been deployed.
+
+{{- if .Values.route.enabled }}
+Application URL: https://{{ .Values.route.host }}
+{{- end }}
+
+Backend API: {{ .Values.config.NEXT_PUBLIC_API_URL }}

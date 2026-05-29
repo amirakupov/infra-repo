@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cms-root
+  namespace: openshift-gitops
+spec:
+  project: cms
+  source:
+    repoURL: https://github.com/amirakupov/infra-repo.git
+    targetRevision: main
+    path: argocd/apps
+    directory:
+      recurse: false
+      exclude: app-of-apps.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: openshift-gitops
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
