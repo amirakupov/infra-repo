@@ -1,4 +1,3 @@
-# Service account for backend application
 resource "kubernetes_service_account" "backend" {
   metadata {
     name      = "cms-backend"
@@ -10,8 +9,6 @@ resource "kubernetes_service_account" "backend" {
     }
   }
 }
-
-# Service account for CI/CD pipelines
 resource "kubernetes_service_account" "cicd" {
   metadata {
     name      = "cms-cicd"

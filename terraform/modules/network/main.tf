@@ -1,5 +1,3 @@
-# Default deny all ingress traffic
-# Every pod must have an explicit NetworkPolicy to receive traffic
 resource "kubernetes_network_policy" "default_deny" {
   count = var.enabled ? 1 : 0
 
@@ -15,7 +13,6 @@ resource "kubernetes_network_policy" "default_deny" {
   }
 }
 
-# Allow traffic from OpenShift router (for Routes to work)
 resource "kubernetes_network_policy" "allow_from_router" {
   count = var.enabled ? 1 : 0
 
